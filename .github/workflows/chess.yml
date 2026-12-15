@@ -1,0 +1,61 @@
+name: Catur
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  issues: write
+
+# shortcut: GitHub hanya menyimpan satu run yang menunggu per grup, jadi kalau banyak langkah
+# masuk bersamaan, sebagian Issue bisa tidak dibalas. Tambahkan antrean sendiri kalau game ramai.
+concurrency:
+  group: chess
+  cancel-in-progress: false
+
+jobs:
+  move:
+    if: startsWith(github.event.issue.title, 'chess|')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm ci --prefix chess
+
+      # Judul Issue tidak tepercaya: dikirim lewat env, tidak pernah ditempel langsung ke perintah shell.
+      - name: Proses langkah
+        env:
+          TITLE: ${{ github.event.issue.title }}
+          AUTHOR: ${{ github.event.issue.user.login }}
+          OWNER: ${{ github.repository_owner }}
+          REPO: ${{ github.repository }}
+          REPLY_FILE: ${{ runner.temp }}/reply.md
+        run: node chess/move.js
+
+      - name: Commit & push
+        env:
+          AUTHOR: ${{ github.event.issue.user.login }}
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add README.md chess/game.json chess/board.svg
+          if git commit -m "Catur: langkah dari @$AUTHOR"; then
+            git pull --rebase && git push
+          fi
+
+      - name: Pesan gagal
+        if: failure()
+        run: echo "Maaf, langkahmu gagal diproses. Coba lagi sebentar lagi." > "$RUNNER_TEMP/reply.md"
+
+      - name: Balas & tutup Issue
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NUMBER: ${{ github.event.issue.number }}
+        run: |
+          [ -s "$RUNNER_TEMP/reply.md" ] || echo "Maaf, langkahmu gagal diproses. Coba lagi sebentar lagi." > "$RUNNER_TEMP/reply.md"
+          gh issue comment "$NUMBER" --repo "$GITHUB_REPOSITORY" --body-file "$RUNNER_TEMP/reply.md"
+          gh issue close "$NUMBER" --repo "$GITHUB_REPOSITORY"

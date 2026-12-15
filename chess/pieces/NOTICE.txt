@@ -1,0 +1,3 @@
+Gambar bidak: set "Chessnut" karya Alexis Luengas
+https://github.com/LexLuengas/chessnut-pieces
+Lisensi: Apache License 2.0 (lihat LICENSE.txt). File tidak diubah.

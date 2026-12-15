@@ -1,0 +1,23 @@
+name: Achievements
+
+on:
+  schedule:
+    - cron: "0 18 * * *" # tiap hari 02:00 WITA
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  achievements:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: lowlighter/metrics@latest
+        with:
+          filename: metrics.plugin.achievements.svg
+          token: ${{ secrets.GH_TOKEN }}
+          base: ""
+          plugin_achievements: yes
+          plugin_achievements_display: compact
+          plugin_achievements_threshold: B
+          plugin_achievements_limit: 8

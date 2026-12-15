@@ -1,0 +1,24 @@
+name: Statistik WakaTime
+
+on:
+  schedule:
+    - cron: "30 17 * * *" # tiap hari 01:30 WITA
+  workflow_dispatch:
+
+jobs:
+  update-readme:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: anmol098/waka-readme-stats@master
+        with:
+          WAKATIME_API_KEY: ${{ secrets.WAKATIME_API_KEY }} # OAuth token dari wakatime.com/oauth, bukan API key
+          GH_TOKEN: ${{ secrets.GH_TOKEN }}
+          SHOW_PROJECTS: "False" # nama proyek privat tidak ikut tampil
+          SHOW_TIMEZONE: "False"
+          SHOW_OS: "False"
+          SHOW_PROFILE_VIEWS: "False" # sudah ada badge di atas
+          SHOW_SHORT_INFO: "False"
+          SHOW_LANGUAGE_PER_REPO: "False"
+          SHOW_LOC_CHART: "False"
+          SHOW_UPDATED_DATE: "True"
+          COMMIT_MESSAGE: "Perbarui statistik WakaTime"

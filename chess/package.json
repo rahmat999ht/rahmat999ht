@@ -1,0 +1,13 @@
+{
+  "name": "readme-chess",
+  "version": "1.0.0",
+  "description": "Catur lewat Issues untuk README profil",
+  "scripts": {
+    "test": "node --test"
+  },
+  "type": "commonjs",
+  "dependencies": {
+    "chess.js": "^1.4.0"
+  },
+  "private": true
+}
