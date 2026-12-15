@@ -25,53 +25,77 @@
 
 ## 🛠️ Languages and tools
 
+<!--ICONS:START-->
 <table align="center">
   <tr>
     <td align="center" width="130"><b>📋 Project management</b></td>
     <td>
-      <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="./assets/pm-dark.svg" />
-        <img src="./assets/pm-light.svg" alt="Jira, Trello, Notion, ClickUp" />
-      </picture>
+      <a href="https://www.atlassian.com/software/jira" title="Jira"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/icons/jira-dark.svg" /><img src="./assets/icons/jira-light.svg" alt="Jira" width="48" height="48" /></picture></a>
+      <a href="https://trello.com" title="Trello"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/icons/trello-dark.svg" /><img src="./assets/icons/trello-light.svg" alt="Trello" width="48" height="48" /></picture></a>
+      <a href="https://www.notion.com" title="Notion"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/icons/notion-dark.svg" /><img src="./assets/icons/notion-light.svg" alt="Notion" width="48" height="48" /></picture></a>
+      <a href="https://clickup.com" title="ClickUp"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/icons/clickup-dark.svg" /><img src="./assets/icons/clickup-light.svg" alt="ClickUp" width="48" height="48" /></picture></a>
     </td>
   </tr>
   <tr>
     <td align="center"><b>⚙️ Backend & DB</b></td>
     <td>
-      <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="./assets/backend-dark.svg" />
-        <img src="./assets/backend-light.svg" alt="Node.js, Express, NestJS, Prisma, PHP, MySQL, PostgreSQL, MongoDB, SQLite, Firebase, DBeaver" />
-      </picture>
+      <a href="https://nodejs.org" title="Node.js"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/icons/node-js-dark.svg" /><img src="./assets/icons/node-js-light.svg" alt="Node.js" width="48" height="48" /></picture></a>
+      <a href="https://expressjs.com" title="Express"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/icons/express-dark.svg" /><img src="./assets/icons/express-light.svg" alt="Express" width="48" height="48" /></picture></a>
+      <a href="https://nestjs.com" title="NestJS"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/icons/nestjs-dark.svg" /><img src="./assets/icons/nestjs-light.svg" alt="NestJS" width="48" height="48" /></picture></a>
+      <a href="https://www.prisma.io" title="Prisma"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/icons/prisma-dark.svg" /><img src="./assets/icons/prisma-light.svg" alt="Prisma" width="48" height="48" /></picture></a>
+      <a href="https://www.php.net" title="PHP"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/icons/php-dark.svg" /><img src="./assets/icons/php-light.svg" alt="PHP" width="48" height="48" /></picture></a>
+      <a href="https://www.mysql.com" title="MySQL"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/icons/mysql-dark.svg" /><img src="./assets/icons/mysql-light.svg" alt="MySQL" width="48" height="48" /></picture></a>
+      <br />
+      <a href="https://www.postgresql.org" title="PostgreSQL"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/icons/postgresql-dark.svg" /><img src="./assets/icons/postgresql-light.svg" alt="PostgreSQL" width="48" height="48" /></picture></a>
+      <a href="https://www.mongodb.com" title="MongoDB"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/icons/mongodb-dark.svg" /><img src="./assets/icons/mongodb-light.svg" alt="MongoDB" width="48" height="48" /></picture></a>
+      <a href="https://www.sqlite.org" title="SQLite"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/icons/sqlite-dark.svg" /><img src="./assets/icons/sqlite-light.svg" alt="SQLite" width="48" height="48" /></picture></a>
+      <a href="https://firebase.google.com" title="Firebase"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/icons/firebase-dark.svg" /><img src="./assets/icons/firebase-light.svg" alt="Firebase" width="48" height="48" /></picture></a>
+      <a href="https://dbeaver.io" title="DBeaver"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/icons/dbeaver-dark.svg" /><img src="./assets/icons/dbeaver-light.svg" alt="DBeaver" width="48" height="48" /></picture></a>
     </td>
   </tr>
   <tr>
     <td align="center"><b>📱 Mobile</b></td>
     <td>
-      <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="./assets/mobile-dark.svg" />
-        <img src="./assets/mobile-light.svg" alt="Flutter, Dart, Kotlin, Java" />
-      </picture>
+      <a href="https://flutter.dev" title="Flutter"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/icons/flutter-dark.svg" /><img src="./assets/icons/flutter-light.svg" alt="Flutter" width="48" height="48" /></picture></a>
+      <a href="https://dart.dev" title="Dart"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/icons/dart-dark.svg" /><img src="./assets/icons/dart-light.svg" alt="Dart" width="48" height="48" /></picture></a>
+      <a href="https://kotlinlang.org" title="Kotlin"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/icons/kotlin-dark.svg" /><img src="./assets/icons/kotlin-light.svg" alt="Kotlin" width="48" height="48" /></picture></a>
+      <a href="https://dev.java" title="Java"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/icons/java-dark.svg" /><img src="./assets/icons/java-light.svg" alt="Java" width="48" height="48" /></picture></a>
     </td>
   </tr>
   <tr>
     <td align="center"><b>🌐 Web</b></td>
     <td>
-      <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="./assets/web-dark.svg" />
-        <img src="./assets/web-light.svg" alt="HTML5, CSS3, JavaScript, TypeScript, React, Next.js, Tailwind, Bootstrap, Laravel, Blade" />
-      </picture>
+      <a href="https://developer.mozilla.org/en-US/docs/Web/HTML" title="HTML5"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/icons/html5-dark.svg" /><img src="./assets/icons/html5-light.svg" alt="HTML5" width="48" height="48" /></picture></a>
+      <a href="https://developer.mozilla.org/en-US/docs/Web/CSS" title="CSS3"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/icons/css3-dark.svg" /><img src="./assets/icons/css3-light.svg" alt="CSS3" width="48" height="48" /></picture></a>
+      <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript" title="JavaScript"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/icons/javascript-dark.svg" /><img src="./assets/icons/javascript-light.svg" alt="JavaScript" width="48" height="48" /></picture></a>
+      <a href="https://www.typescriptlang.org" title="TypeScript"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/icons/typescript-dark.svg" /><img src="./assets/icons/typescript-light.svg" alt="TypeScript" width="48" height="48" /></picture></a>
+      <a href="https://react.dev" title="React"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/icons/react-dark.svg" /><img src="./assets/icons/react-light.svg" alt="React" width="48" height="48" /></picture></a>
+      <a href="https://nextjs.org" title="Next.js"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/icons/next-js-dark.svg" /><img src="./assets/icons/next-js-light.svg" alt="Next.js" width="48" height="48" /></picture></a>
+      <br />
+      <a href="https://tailwindcss.com" title="Tailwind CSS"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/icons/tailwind-css-dark.svg" /><img src="./assets/icons/tailwind-css-light.svg" alt="Tailwind CSS" width="48" height="48" /></picture></a>
+      <a href="https://getbootstrap.com" title="Bootstrap"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/icons/bootstrap-dark.svg" /><img src="./assets/icons/bootstrap-light.svg" alt="Bootstrap" width="48" height="48" /></picture></a>
+      <a href="https://laravel.com" title="Laravel"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/icons/laravel-dark.svg" /><img src="./assets/icons/laravel-light.svg" alt="Laravel" width="48" height="48" /></picture></a>
+      <a href="https://laravel.com/docs/blade" title="Blade"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/icons/blade-dark.svg" /><img src="./assets/icons/blade-light.svg" alt="Blade" width="48" height="48" /></picture></a>
     </td>
   </tr>
   <tr>
     <td align="center"><b>🧩 System design & tools</b></td>
     <td>
-      <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="./assets/tools-dark.svg" />
-        <img src="./assets/tools-light.svg" alt="Figma, Postman, Docker, Git, Linux, VS Code, Android Studio, Antigravity, Claude Code, Codex" />
-      </picture>
+      <a href="https://www.figma.com" title="Figma / FigJam"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/icons/figma-figjam-dark.svg" /><img src="./assets/icons/figma-figjam-light.svg" alt="Figma / FigJam" width="48" height="48" /></picture></a>
+      <a href="https://www.postman.com" title="Postman"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/icons/postman-dark.svg" /><img src="./assets/icons/postman-light.svg" alt="Postman" width="48" height="48" /></picture></a>
+      <a href="https://www.docker.com" title="Docker"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/icons/docker-dark.svg" /><img src="./assets/icons/docker-light.svg" alt="Docker" width="48" height="48" /></picture></a>
+      <a href="https://git-scm.com" title="Git"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/icons/git-dark.svg" /><img src="./assets/icons/git-light.svg" alt="Git" width="48" height="48" /></picture></a>
+      <a href="https://www.kernel.org" title="Linux"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/icons/linux-dark.svg" /><img src="./assets/icons/linux-light.svg" alt="Linux" width="48" height="48" /></picture></a>
+      <a href="https://code.visualstudio.com" title="VS Code"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/icons/vs-code-dark.svg" /><img src="./assets/icons/vs-code-light.svg" alt="VS Code" width="48" height="48" /></picture></a>
+      <br />
+      <a href="https://developer.android.com/studio" title="Android Studio"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/icons/android-studio-dark.svg" /><img src="./assets/icons/android-studio-light.svg" alt="Android Studio" width="48" height="48" /></picture></a>
+      <a href="https://antigravity.google" title="Antigravity"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/icons/antigravity-dark.svg" /><img src="./assets/icons/antigravity-light.svg" alt="Antigravity" width="48" height="48" /></picture></a>
+      <a href="https://www.claude.com/product/claude-code" title="Claude Code"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/icons/claude-code-dark.svg" /><img src="./assets/icons/claude-code-light.svg" alt="Claude Code" width="48" height="48" /></picture></a>
+      <a href="https://openai.com/codex/" title="Codex"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/icons/codex-dark.svg" /><img src="./assets/icons/codex-light.svg" alt="Codex" width="48" height="48" /></picture></a>
     </td>
   </tr>
 </table>
+<!--ICONS:END-->
 
 ---
 
