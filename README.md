@@ -99,11 +99,6 @@
   <img src="https://streak-stats.demolab.com/?user=rahmat999ht&hide_border=true&background=F4F2ED&stroke=D0D7DE&ring=1D9E75&fire=1D9E75&currStreakNum=24292F&currStreakLabel=1D9E75&sideNums=24292F&sideLabels=24292F&dates=57606A" alt="GitHub contribution streak" />
 </picture>
 
-## ⚡ Recent activity
-
-<!--START_SECTION:activity-->
-<!--END_SECTION:activity-->
-
 ---
 
 ## ♟️ Let's play chess!
