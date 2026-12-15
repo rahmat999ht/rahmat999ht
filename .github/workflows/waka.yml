@@ -5,20 +5,29 @@ on:
     - cron: "30 17 * * *" # tiap hari 01:30 WITA
   workflow_dispatch:
 
+permissions:
+  contents: write
+
+concurrency:
+  group: waka
+
 jobs:
-  update-readme:
+  card:
     runs-on: ubuntu-latest
     steps:
-      - uses: anmol098/waka-readme-stats@master
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
-          WAKATIME_API_KEY: ${{ secrets.WAKATIME_API_KEY }} # OAuth token dari wakatime.com/oauth, bukan API key
-          GH_TOKEN: ${{ secrets.GH_TOKEN }}
-          SHOW_PROJECTS: "False" # nama proyek privat tidak ikut tampil
-          SHOW_TIMEZONE: "False"
-          SHOW_OS: "False"
-          SHOW_PROFILE_VIEWS: "False" # sudah ada badge di atas
-          SHOW_SHORT_INFO: "False"
-          SHOW_LANGUAGE_PER_REPO: "False"
-          SHOW_LOC_CHART: "False"
-          SHOW_UPDATED_DATE: "True"
-          COMMIT_MESSAGE: "Perbarui statistik WakaTime"
+          node-version: 24
+      - name: Buat kartu WakaTime
+        run: node wakatime/card.js
+        env:
+          WAKATIME_API_KEY: ${{ secrets.WAKATIME_API_KEY }}
+      - name: Commit & push
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add wakatime/waka-light.svg wakatime/waka-dark.svg
+          if git commit -m "Perbarui kartu WakaTime"; then
+            git pull --rebase && git push
+          fi

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="495" height="130" viewBox="0 0 495 130" role="img" aria-label="WakaTime coding stats, last 7 days">
+<rect width="495" height="130" rx="10" fill="#242938"/>
+<g font-family="'Segoe UI', Ubuntu, Helvetica, Arial, sans-serif">
+<text x="25" y="38" fill="#3fbf8f" font-size="15" font-weight="600">Coding time · last 7 days</text>
+<text x="25" y="80" fill="#e6edf3" font-size="22" font-weight="700">No activity yet</text>
+<text x="25" y="106" fill="#8b949e" font-size="13">Stats will appear here once WakaTime has tracked some coding this week.</text>
+</g>
+</svg>
