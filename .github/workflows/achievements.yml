@@ -21,5 +21,3 @@ jobs:
           plugin_achievements_display: compact
           plugin_achievements_threshold: B
           plugin_achievements_limit: 8
-          debug: yes
-          plugins_errors_fatal: yes
