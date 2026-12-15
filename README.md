@@ -90,6 +90,47 @@
 ## ⏱️ What I code this week
 
 <!--START_SECTION:waka-->
+![Code Time](http://img.shields.io/badge/Code%20Time-0%20secs-blue?style=flat)
+
+**I'm an Early 🐤** 
+
+```text
+🌞 Morning                3577 commits        ██████░░░░░░░░░░░░░░░░░░░   23.18 % 
+🌆 Daytime                7616 commits        ████████████░░░░░░░░░░░░░   49.35 % 
+🌃 Evening                3059 commits        █████░░░░░░░░░░░░░░░░░░░░   19.82 % 
+🌙 Night                  1180 commits        ██░░░░░░░░░░░░░░░░░░░░░░░   07.65 % 
+```
+📅 **I'm Most Productive on Tuesday** 
+
+```text
+Monday                   2511 commits        ████░░░░░░░░░░░░░░░░░░░░░   16.27 % 
+Tuesday                  4773 commits        ████████░░░░░░░░░░░░░░░░░   30.93 % 
+Wednesday                2633 commits        ████░░░░░░░░░░░░░░░░░░░░░   17.06 % 
+Thursday                 2684 commits        ████░░░░░░░░░░░░░░░░░░░░░   17.39 % 
+Friday                   1581 commits        ███░░░░░░░░░░░░░░░░░░░░░░   10.24 % 
+Saturday                 660 commits         █░░░░░░░░░░░░░░░░░░░░░░░░   04.28 % 
+Sunday                   590 commits         █░░░░░░░░░░░░░░░░░░░░░░░░   03.82 % 
+```
+
+
+📊 **This Week I Spent My Time On** 
+
+```text
+💬 Programming Languages: 
+No Activity Tracked This Week
+
+🔥 Editors: 
+No Activity Tracked This Week
+```
+
+🤖 **AI Coding This Week** 
+
+```text
+No AI Coding Activity Tracked This Week
+```
+
+
+ Last Updated on 15/12/2026 02:33:28 UTC
 <!--END_SECTION:waka-->
 
 ## 🏆 Achievements
