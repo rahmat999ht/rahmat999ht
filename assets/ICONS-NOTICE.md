@@ -57,3 +57,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
+
+## AgentRouter
+
+Logo AgentRouter diambil dari favicon resmi https://agentrouter.org/logo.png karena tidak tersedia di koleksi ikon di atas. Logo tetap milik pemiliknya dan hanya dipakai untuk menunjuk layanan tersebut.

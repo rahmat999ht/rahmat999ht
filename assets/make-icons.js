@@ -6,7 +6,9 @@
 // Sumber ikon (kolom pertama):
 //   'id'                      -> skillicons.dev           (MIT)
 //   { si: slug, light, dark } -> simple-icons             (CC0)
-//   { lobe: name }            -> LobeHub icons            (MIT, lihat assets/ICONS-NOTICE.md)
+//   { lobe: name }            -> LobeHub icons            (MIT, lihat assets/ICONS-NOTICE.md);
+//                                logo satu warna (currentColor) diwarnai hitam/putih sesuai tema
+//   { png: url }              -> logo PNG resmi dari situsnya (untuk yang tidak ada di koleksi ikon)
 //   { text, color }           -> kotak berisi teks (untuk tools tanpa logo resmi)
 const fs = require('fs');
 const path = require('path');
@@ -57,14 +59,32 @@ const ROWS = [
     ['linux', 'Linux', 'https://www.kernel.org'],
     ['vscode', 'VS Code', 'https://code.visualstudio.com'],
     ['androidstudio', 'Android Studio', 'https://developer.android.com/studio'],
-    [{ lobe: 'antigravity-color' }, 'Antigravity', 'https://antigravity.google'],
+  ]],
+  ['🤖 AI assistants', [
+    [{ lobe: 'claude-color' }, 'Claude', 'https://www.claude.com'],
+    [{ lobe: 'openai' }, 'ChatGPT', 'https://chatgpt.com'],
+    [{ lobe: 'gemini-color' }, 'Gemini', 'https://gemini.google.com'],
+    [{ lobe: 'deepseek-color' }, 'DeepSeek', 'https://www.deepseek.com'],
+    [{ lobe: 'kimi-color' }, 'Kimi', 'https://www.kimi.com'],
+    [{ lobe: 'perplexity-color' }, 'Perplexity', 'https://www.perplexity.ai'],
+    [{ lobe: 'notebooklm' }, 'NotebookLM', 'https://notebooklm.google'],
+  ]],
+  ['🦾 AI agents & dev', [
     [{ lobe: 'claudecode-color' }, 'Claude Code', 'https://www.claude.com/product/claude-code'],
     [{ lobe: 'codex-color' }, 'Codex', 'https://openai.com/codex/'],
+    [{ lobe: 'antigravity-color' }, 'Antigravity', 'https://antigravity.google'],
+    [{ lobe: 'cursor' }, 'Cursor', 'https://cursor.com'],
+    [{ lobe: 'mcp' }, 'MCP', 'https://modelcontextprotocol.io'],
+    [{ lobe: 'n8n-color' }, 'n8n', 'https://n8n.io'],
+    [{ lobe: 'ollama' }, 'Ollama', 'https://ollama.com'],
+    [{ lobe: 'openrouter' }, 'OpenRouter', 'https://openrouter.ai'],
+    [{ png: 'https://agentrouter.org/logo.png' }, 'AgentRouter', 'https://agentrouter.org'],
   ]],
 ];
-const PER_LINE = 6; // 6 per baris: 11 ikon jadi 6+5, lebih seimbang daripada 8+3
+const PER_LINE = 6; // maksimal 6 per baris; isi tiap baris dibagi rata (7 ikon jadi 4+3, bukan 6+1)
 const SIZE = 48;
 const BG = { light: '#F4F2ED', dark: '#242938' };
+const INK = { light: '#1F2328', dark: '#FFFFFF' };
 const README = path.join(__dirname, '..', 'README.md');
 
 const get = async (url) => {
@@ -83,7 +103,19 @@ async function tile(icon, theme) {
     const d = /<path d="([^"]+)"/.exec(await get(`https://cdn.jsdelivr.net/npm/simple-icons@16/icons/${icon.si}.svg`))[1];
     return logo(`<path fill="${icon[theme]}" d="${d}"/>`);
   }
-  if (icon.lobe) return logo(inner(await get(`https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1/icons/${icon.lobe}.svg`)));
+  if (icon.lobe) {
+    const svg = await get(`https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1/icons/${icon.lobe}.svg`);
+    // fill/fill-rule ada di tag <svg> luar yang dibuang inner(), jadi dipindah ke <g>.
+    const root = svg.slice(0, svg.indexOf('>'));
+    const attrs = ['fill', 'fill-rule'].map((k) => (root.match(new RegExp(` ${k}="([^"]+)"`)) || [])[0] || '').join('');
+    return logo(`<g${attrs}>${inner(svg)}</g>`.replace(/currentColor/g, INK[theme]));
+  }
+  if (icon.png) {
+    const r = await fetch(icon.png);
+    if (!r.ok) throw new Error(`${r.status} ${icon.png}`);
+    const b64 = Buffer.from(await r.arrayBuffer()).toString('base64');
+    return `${bg}<image x="53" y="53" width="150" height="150" href="data:image/png;base64,${b64}"/>`;
+  }
   return `${bg}<text x="128" y="152" text-anchor="middle" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-weight="700" font-size="70" fill="${icon.color}">${icon.text}</text>`;
 }
 
@@ -95,8 +127,9 @@ function linkedIcon(name, url) {
 function table() {
   const rows = ROWS.map(([label, icons], r) => {
     const lines = [];
-    for (let i = 0; i < icons.length; i += PER_LINE) {
-      lines.push(icons.slice(i, i + PER_LINE).map(([, name, url]) => linkedIcon(name, url)).join('\n      '));
+    const perLine = Math.ceil(icons.length / Math.ceil(icons.length / PER_LINE));
+    for (let i = 0; i < icons.length; i += perLine) {
+      lines.push(icons.slice(i, i + perLine).map(([, name, url]) => linkedIcon(name, url)).join('\n      '));
     }
     const width = r === 0 ? ' width="130"' : '';
     return `  <tr>\n    <td align="center"${width}><b>${label}</b></td>\n    <td>\n      ${lines.join('\n      <br />\n      ')}\n    </td>\n  </tr>`;

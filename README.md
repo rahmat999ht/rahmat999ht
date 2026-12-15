@@ -70,8 +70,8 @@
       <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript" title="JavaScript"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/icons/javascript-dark.svg" /><img src="./assets/icons/javascript-light.svg" alt="JavaScript" width="48" height="48" /></picture></a>
       <a href="https://www.typescriptlang.org" title="TypeScript"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/icons/typescript-dark.svg" /><img src="./assets/icons/typescript-light.svg" alt="TypeScript" width="48" height="48" /></picture></a>
       <a href="https://react.dev" title="React"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/icons/react-dark.svg" /><img src="./assets/icons/react-light.svg" alt="React" width="48" height="48" /></picture></a>
-      <a href="https://nextjs.org" title="Next.js"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/icons/next-js-dark.svg" /><img src="./assets/icons/next-js-light.svg" alt="Next.js" width="48" height="48" /></picture></a>
       <br />
+      <a href="https://nextjs.org" title="Next.js"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/icons/next-js-dark.svg" /><img src="./assets/icons/next-js-light.svg" alt="Next.js" width="48" height="48" /></picture></a>
       <a href="https://tailwindcss.com" title="Tailwind CSS"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/icons/tailwind-css-dark.svg" /><img src="./assets/icons/tailwind-css-light.svg" alt="Tailwind CSS" width="48" height="48" /></picture></a>
       <a href="https://getbootstrap.com" title="Bootstrap"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/icons/bootstrap-dark.svg" /><img src="./assets/icons/bootstrap-light.svg" alt="Bootstrap" width="48" height="48" /></picture></a>
       <a href="https://laravel.com" title="Laravel"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/icons/laravel-dark.svg" /><img src="./assets/icons/laravel-light.svg" alt="Laravel" width="48" height="48" /></picture></a>
@@ -85,13 +85,38 @@
       <a href="https://www.postman.com" title="Postman"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/icons/postman-dark.svg" /><img src="./assets/icons/postman-light.svg" alt="Postman" width="48" height="48" /></picture></a>
       <a href="https://www.docker.com" title="Docker"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/icons/docker-dark.svg" /><img src="./assets/icons/docker-light.svg" alt="Docker" width="48" height="48" /></picture></a>
       <a href="https://git-scm.com" title="Git"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/icons/git-dark.svg" /><img src="./assets/icons/git-light.svg" alt="Git" width="48" height="48" /></picture></a>
+      <br />
       <a href="https://www.kernel.org" title="Linux"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/icons/linux-dark.svg" /><img src="./assets/icons/linux-light.svg" alt="Linux" width="48" height="48" /></picture></a>
       <a href="https://code.visualstudio.com" title="VS Code"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/icons/vs-code-dark.svg" /><img src="./assets/icons/vs-code-light.svg" alt="VS Code" width="48" height="48" /></picture></a>
-      <br />
       <a href="https://developer.android.com/studio" title="Android Studio"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/icons/android-studio-dark.svg" /><img src="./assets/icons/android-studio-light.svg" alt="Android Studio" width="48" height="48" /></picture></a>
-      <a href="https://antigravity.google" title="Antigravity"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/icons/antigravity-dark.svg" /><img src="./assets/icons/antigravity-light.svg" alt="Antigravity" width="48" height="48" /></picture></a>
+    </td>
+  </tr>
+  <tr>
+    <td align="center"><b>🤖 AI assistants</b></td>
+    <td>
+      <a href="https://www.claude.com" title="Claude"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/icons/claude-dark.svg" /><img src="./assets/icons/claude-light.svg" alt="Claude" width="48" height="48" /></picture></a>
+      <a href="https://chatgpt.com" title="ChatGPT"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/icons/chatgpt-dark.svg" /><img src="./assets/icons/chatgpt-light.svg" alt="ChatGPT" width="48" height="48" /></picture></a>
+      <a href="https://gemini.google.com" title="Gemini"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/icons/gemini-dark.svg" /><img src="./assets/icons/gemini-light.svg" alt="Gemini" width="48" height="48" /></picture></a>
+      <a href="https://www.deepseek.com" title="DeepSeek"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/icons/deepseek-dark.svg" /><img src="./assets/icons/deepseek-light.svg" alt="DeepSeek" width="48" height="48" /></picture></a>
+      <br />
+      <a href="https://www.kimi.com" title="Kimi"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/icons/kimi-dark.svg" /><img src="./assets/icons/kimi-light.svg" alt="Kimi" width="48" height="48" /></picture></a>
+      <a href="https://www.perplexity.ai" title="Perplexity"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/icons/perplexity-dark.svg" /><img src="./assets/icons/perplexity-light.svg" alt="Perplexity" width="48" height="48" /></picture></a>
+      <a href="https://notebooklm.google" title="NotebookLM"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/icons/notebooklm-dark.svg" /><img src="./assets/icons/notebooklm-light.svg" alt="NotebookLM" width="48" height="48" /></picture></a>
+    </td>
+  </tr>
+  <tr>
+    <td align="center"><b>🦾 AI agents & dev</b></td>
+    <td>
       <a href="https://www.claude.com/product/claude-code" title="Claude Code"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/icons/claude-code-dark.svg" /><img src="./assets/icons/claude-code-light.svg" alt="Claude Code" width="48" height="48" /></picture></a>
       <a href="https://openai.com/codex/" title="Codex"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/icons/codex-dark.svg" /><img src="./assets/icons/codex-light.svg" alt="Codex" width="48" height="48" /></picture></a>
+      <a href="https://antigravity.google" title="Antigravity"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/icons/antigravity-dark.svg" /><img src="./assets/icons/antigravity-light.svg" alt="Antigravity" width="48" height="48" /></picture></a>
+      <a href="https://cursor.com" title="Cursor"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/icons/cursor-dark.svg" /><img src="./assets/icons/cursor-light.svg" alt="Cursor" width="48" height="48" /></picture></a>
+      <a href="https://modelcontextprotocol.io" title="MCP"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/icons/mcp-dark.svg" /><img src="./assets/icons/mcp-light.svg" alt="MCP" width="48" height="48" /></picture></a>
+      <br />
+      <a href="https://n8n.io" title="n8n"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/icons/n8n-dark.svg" /><img src="./assets/icons/n8n-light.svg" alt="n8n" width="48" height="48" /></picture></a>
+      <a href="https://ollama.com" title="Ollama"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/icons/ollama-dark.svg" /><img src="./assets/icons/ollama-light.svg" alt="Ollama" width="48" height="48" /></picture></a>
+      <a href="https://openrouter.ai" title="OpenRouter"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/icons/openrouter-dark.svg" /><img src="./assets/icons/openrouter-light.svg" alt="OpenRouter" width="48" height="48" /></picture></a>
+      <a href="https://agentrouter.org" title="AgentRouter"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/icons/agentrouter-dark.svg" /><img src="./assets/icons/agentrouter-light.svg" alt="AgentRouter" width="48" height="48" /></picture></a>
     </td>
   </tr>
 </table>
