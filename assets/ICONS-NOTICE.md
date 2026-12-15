@@ -2,7 +2,7 @@
 
 - **skillicons.dev** (tandpfun/skill-icons): MIT, lisensi di bawah.
 - **simple-icons** (Jira, Trello, Notion, ClickUp, DBeaver): CC0 1.0, bebas dipakai.
-- **LobeHub icons** (Antigravity, Claude Code, Codex): MIT, lisensi di bawah.
+- **LobeHub icons** (Claude, ChatGPT, Gemini, DeepSeek, Kimi, Perplexity, NotebookLM, Claude Code, Codex, Antigravity, Cursor, MCP, n8n, Ollama, OpenRouter): MIT, lisensi di bawah.
 
 Semua logo adalah merek dagang pemiliknya masing-masing dan dipakai hanya untuk menunjukkan tools yang digunakan.
 
