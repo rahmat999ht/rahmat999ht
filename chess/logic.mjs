@@ -64,3 +64,10 @@ export function movePairs(history) {
   for (let i = 0; i < history.length; i += 2) pairs.push([i / 2 + 1, history[i]?.san, history[i + 1]?.san]);
   return pairs;
 }
+
+// Halaman login GitHub App; GitHub mengembalikan ?code=&state= ke redirect.
+export const authorizeUrl = (clientId, redirect, state) =>
+  `https://github.com/login/oauth/authorize?${new URLSearchParams({ client_id: clientId, redirect_uri: redirect, state })}`;
+
+// Token tersimpan masih bisa dipakai? Diberi jeda 1 menit sebelum kedaluwarsa.
+export const tokenValid = (auth, now = Date.now()) => !!auth?.token && (!auth.exp || auth.exp - 60_000 > now);

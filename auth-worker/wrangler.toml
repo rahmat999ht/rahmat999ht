@@ -1,0 +1,8 @@
+name = "chess-auth"
+main = "worker.mjs"
+compatibility_date = "2026-12-01"
+
+[vars]
+ALLOWED_ORIGIN = "https://rahmat999ht.github.io"
+# CLIENT_ID diisi setelah GitHub App dibuat. CLIENT_SECRET disimpan dengan: npx wrangler secret put CLIENT_SECRET
+CLIENT_ID = ""

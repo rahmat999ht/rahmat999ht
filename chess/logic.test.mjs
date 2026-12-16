@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert';
 import { Chess } from './vendor/chess.mjs';
-import { pieceMap, diffPositions, moveTitle, issueUrl, findClosedIssue, plainText, accepted, movePairs } from './logic.mjs';
+import { pieceMap, diffPositions, moveTitle, issueUrl, findClosedIssue, plainText, accepted, movePairs, authorizeUrl, tokenValid } from './logic.mjs';
 
 const diffAfter = (fen, move) => {
   const g = new Chess(fen);
@@ -61,4 +61,16 @@ test('riwayat berpasangan', () => {
     [1, 'e4', 'e5'],
     [2, 'Nf3', undefined],
   ]);
+});
+
+test('login: URL otorisasi dan masa berlaku token', () => {
+  const u = new URL(authorizeUrl('Iv1.abc', 'https://u.github.io/r/chess/', 's t'));
+  assert.equal(u.origin + u.pathname, 'https://github.com/login/oauth/authorize');
+  assert.equal(u.searchParams.get('client_id'), 'Iv1.abc');
+  assert.equal(u.searchParams.get('redirect_uri'), 'https://u.github.io/r/chess/');
+  assert.equal(u.searchParams.get('state'), 's t');
+  assert.ok(tokenValid({ token: 'x', exp: null }));
+  assert.ok(tokenValid({ token: 'x', exp: 10 * 60_000 }, 0));
+  assert.ok(!tokenValid({ token: 'x', exp: 30_000 }, 0));
+  assert.ok(!tokenValid(null));
 });

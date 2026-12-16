@@ -105,8 +105,15 @@
         <h3 id="pTitle"></h3>
         <p id="pText"></p>
         <div class="row">
+          <button class="btn primary hidden" id="pLogin">Login GitHub &amp; kirim</button>
           <a class="btn primary" id="pOpen" target="_blank" rel="noopener">Buka halaman Issue</a>
           <button id="pCancel">Batalkan</button>
+        </div>
+      </div>
+      <div class="card hidden" id="acct">
+        <div class="row" style="margin-top:0;align-items:center">
+          <span id="acctText" class="sub" style="flex:1"></span>
+          <button id="acctBtn"></button>
         </div>
       </div>
       <div class="card">
@@ -118,7 +125,7 @@
           <button id="flip">⇅ Putar papan</button>
           <button id="sound">🔊 Suara: nyala</button>
         </div>
-        <p class="note" style="margin-top:10px">Cara main: klik atau seret bidak ke petak yang ditandai. Tab GitHub akan terbuka dengan langkahmu sudah terisi; klik <b>Create</b>, lalu kembali ke sini. Bot memeriksa langkah dalam ±30 detik dan papan ter-update sendiri.</p>
+        <p class="note" style="margin-top:10px" id="howto">Cara main: klik atau seret bidak ke petak yang ditandai. Tab GitHub akan terbuka dengan langkahmu sudah terisi; klik <b>Create</b>, lalu kembali ke sini. Bot memeriksa langkah dalam ±30 detik dan papan ter-update sendiri.</p>
         <p class="note" style="margin-top:6px">Aturan: pemain yang sama tidak boleh jalan dua kali berturut-turut. Promosi pion bisa dipilih.</p>
       </div>
     </aside>
@@ -129,7 +136,7 @@
 
 <script type="module">
 import { Chess } from './vendor/chess.mjs';
-import { side, moveTitle, issueUrl, pieceMap, diffPositions, findClosedIssue, plainText, accepted, movePairs } from './logic.mjs';
+import { side, moveTitle, issueUrl, pieceMap, diffPositions, findClosedIssue, plainText, accepted, movePairs, authorizeUrl, tokenValid } from './logic.mjs';
 
 const params = new URLSearchParams(location.search);
 const LOCAL = params.has('local'); // uji lokal: baca ./game.json, tidak membuka GitHub
@@ -137,6 +144,15 @@ const REPO = location.hostname.endsWith('.github.io')
   ? `${location.hostname.split('.')[0]}/${location.pathname.split('/')[1]}`
   : 'rahmat999ht/rahmat999ht';
 const API = `https://api.github.com/repos/${REPO}`;
+const PAGE = location.origin + location.pathname;
+
+// Login GitHub sekali: langkah dikirim otomatis sebagai Issue atas nama pemain.
+// Kosong = login mati; pemain memakai cara manual (tab Issue + Create).
+const AUTH = { clientId: '', worker: '' };
+const AUTH_ON = !LOCAL && !!(AUTH.clientId && AUTH.worker);
+// shortcut: token disimpan di localStorage origin *.github.io pemilik (dipakai bersama Pages lain milik pemilik), kedaluwarsa 8 jam lalu login ulang; pindah ke cookie server kalau perlu lebih ketat.
+let auth = AUTH_ON ? JSON.parse(localStorage.getItem('chessAuth') || 'null') : null;
+const loggedIn = () => AUTH_ON && tokenValid(auth);
 const $ = (id) => document.getElementById(id);
 const boardEl = $('board'), squaresEl = $('squares'), piecesEl = $('pieces');
 $('back').href = `https://github.com/${REPO.split('/')[0]}`;
@@ -148,7 +164,9 @@ let pieceEls = {};
 let flipped = false;
 let selected = null;
 let drag = null;
-let pending = null;        // { title, url, since, from, to }
+let pending = null;        // { title, url, since, from, to, promotion, san, sending, number }
+let pendingKind = null;
+let holdUntil = 0;         // sampai kapan posisi lokal dipercaya walau salinan Pages masih lama
 let soundOn = true;
 let audio = null;
 
@@ -300,15 +318,48 @@ function commit(from, to, promotion) {
   selected = null;
   const title = moveTitle(from, to, promotion);
   const url = issueUrl(REPO, title);
-  pending = { title, url, since: Date.now() - 60_000, from, to, san: mv.san };
+  pending = { title, url, since: Date.now() - 60_000, from, to, promotion, san: mv.san };
   showPosition(game.fen(), true);
   sound(mv.captured ? 'capture' : 'move', game.inCheck());
-  const win = LOCAL ? null : window.open(url, '_blank', 'noopener');
-  showPending('wait', LOCAL ? 'Mode uji lokal: tab GitHub tidak dibuka.' : win === null
-    ? 'Browser memblokir tab baru. Klik "Buka halaman Issue", lalu klik Create.'
-    : 'Di tab GitHub yang terbuka, klik <b>Create</b>. Setelah itu kembali ke sini, papan akan dikonfirmasi otomatis.');
+  if (LOCAL) showPending('wait', 'Mode uji lokal: tab GitHub tidak dibuka.');
+  else if (loggedIn()) sendMove();
+  else if (AUTH_ON) showPending('login', 'Login GitHub sekali, lalu langkah ini langsung terkirim atas namamu. Bisa juga kirim manual lewat halaman Issue.');
+  else openIssueTab();
   renderStatus();
   poll(true);
+}
+
+function openIssueTab() {
+  const win = window.open(pending.url, '_blank', 'noopener');
+  showPending('wait', win === null
+    ? 'Browser memblokir tab baru. Klik "Buka halaman Issue", lalu klik Create.'
+    : 'Di tab GitHub yang terbuka, klik <b>Create</b>. Setelah itu kembali ke sini, papan akan dikonfirmasi otomatis.');
+}
+
+// Buat Issue langsung lewat API dengan token pemain.
+async function sendMove() {
+  const p = pending;
+  p.sending = true;
+  showPending('wait', 'Mengirim langkah…');
+  try {
+    const r = await fetch(`${API}/issues`, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${auth.token}`, Accept: 'application/vnd.github+json', 'Content-Type': 'application/json' },
+      body: JSON.stringify({ title: p.title, body: 'Dikirim otomatis dari papan interaktif.' }),
+    });
+    if (r.status === 401) { logout(); throw new Error('sesi login habis'); }
+    if (!r.ok) throw new Error(`GitHub ${r.status}`);
+    const issue = await r.json();
+    p.sending = false;
+    p.number = issue.number;
+    p.url = issue.html_url;
+    if (pending === p) showPending('wait', `Terkirim sebagai Issue #${issue.number}. Bot memeriksa dalam ±30 detik…`);
+  } catch (err) {
+    p.sending = false;
+    if (pending !== p) return;
+    showPending(AUTH_ON && !loggedIn() ? 'login' : 'wait', '');
+    $('pText').textContent = `Gagal mengirim otomatis (${err.message}). Kirim manual lewat halaman Issue, lalu klik Create.`;
+  }
 }
 
 $('pCancel').onclick = () => {
@@ -320,14 +371,85 @@ $('pCancel').onclick = () => {
 };
 
 function showPending(kind, html) {
+  pendingKind = kind;
   const p = $('pending');
   p.classList.remove('hidden');
   p.classList.toggle('bad', kind === 'bad');
-  $('pTitle').innerHTML = kind === 'wait' ? `<span class="spin"></span> Menunggu konfirmasi: ${pending.san}` : kind === 'bad' ? '✗ Langkah ditolak' : '✓ Langkah diterima';
+  $('pTitle').innerHTML = kind === 'wait' ? `<span class="spin"></span> Menunggu konfirmasi: ${pending.san}`
+    : kind === 'login' ? `Kirim langkah ${pending.san}` : kind === 'bad' ? '✗ Langkah ditolak' : '✓ Langkah diterima';
   $('pText').innerHTML = html;
-  $('pOpen').classList.toggle('hidden', kind !== 'wait');
-  if (pending) $('pOpen').href = pending.url;
-  $('pCancel').textContent = kind === 'wait' ? 'Batalkan' : 'Tutup';
+  const open = kind === 'wait' || kind === 'login';
+  const sent = !!pending?.number;
+  $('pLogin').classList.toggle('hidden', kind !== 'login');
+  $('pOpen').classList.toggle('hidden', !open || (kind === 'wait' && !!pending?.sending));
+  $('pOpen').classList.toggle('primary', kind !== 'login');
+  if (pending) {
+    $('pOpen').href = pending.url;
+    $('pOpen').textContent = sent ? `Lihat Issue #${pending.number}` : kind === 'login' ? 'Kirim manual' : 'Buka halaman Issue';
+  }
+  // Issue yang sudah terkirim tidak bisa dibatalkan dari sini.
+  $('pCancel').classList.toggle('hidden', open && (sent || !!pending?.sending));
+  $('pCancel').textContent = open ? 'Batalkan' : 'Tutup';
+}
+$('pLogin').onclick = () => pending && login({ from: pending.from, to: pending.to, promotion: pending.promotion });
+$('pOpen').addEventListener('click', () => {
+  if (pending && pendingKind === 'login') showPending('wait', 'Di tab GitHub yang terbuka, klik <b>Create</b>. Setelah itu kembali ke sini, papan akan dikonfirmasi otomatis.');
+});
+
+// ---------- Login GitHub ----------
+function login(move) {
+  const st = crypto.randomUUID();
+  sessionStorage.setItem('chessOauthState', st);
+  if (move) sessionStorage.setItem('chessPendingMove', JSON.stringify(move));
+  location.href = authorizeUrl(AUTH.clientId, PAGE, st);
+}
+function logout() {
+  auth = null;
+  localStorage.removeItem('chessAuth');
+  renderAcct();
+}
+// GitHub kembali ke halaman ini dengan ?code=&state=; tukar code jadi token lewat server login.
+async function finishLogin() {
+  const code = params.get('code');
+  if (!AUTH_ON || !code) return;
+  history.replaceState(null, '', PAGE);
+  const expected = sessionStorage.getItem('chessOauthState');
+  sessionStorage.removeItem('chessOauthState');
+  if (!expected || params.get('state') !== expected) { sessionStorage.removeItem('chessPendingMove'); return toast('Login dibatalkan: tanda keamanan tidak cocok.'); }
+  try {
+    const r = await fetch(AUTH.worker, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code }) });
+    const d = await r.json();
+    if (!d.access_token) throw new Error(d.error || `server ${r.status}`);
+    const u = await fetch('https://api.github.com/user', { headers: { Authorization: `Bearer ${d.access_token}` } });
+    if (!u.ok) throw new Error(`GitHub ${u.status}`);
+    const { login: name } = await u.json();
+    auth = { token: d.access_token, login: name, exp: d.expires_in ? Date.now() + d.expires_in * 1000 : null };
+    localStorage.setItem('chessAuth', JSON.stringify(auth));
+    toast(`Login sebagai @${name}`);
+  } catch (err) {
+    sessionStorage.removeItem('chessPendingMove');
+    toast(`Login gagal (${err.message}). Coba lagi.`);
+  }
+}
+// Langkah yang dibuat sebelum login dikirim begitu login selesai (kalau masih sah).
+function resumeMove() {
+  const saved = sessionStorage.getItem('chessPendingMove');
+  sessionStorage.removeItem('chessPendingMove');
+  if (!saved || !loggedIn() || pending || !shownFen) return;
+  const { from, to, promotion } = JSON.parse(saved);
+  const legal = new Chess(shownFen).moves({ verbose: true }).some((m) => m.from === from && m.to === to && (m.promotion || undefined) === (promotion || undefined));
+  if (legal) commit(from, to, promotion);
+  else toast('Posisi sudah berubah, langkahmu tadi tidak dikirim.');
+}
+function renderAcct() {
+  $('acct').classList.toggle('hidden', !AUTH_ON);
+  if (!AUTH_ON) return;
+  const ok = loggedIn();
+  $('acctText').textContent = ok ? `Login sebagai @${auth.login}. Langkahmu terkirim otomatis.` : 'Login GitHub sekali, lalu setiap langkah terkirim otomatis.';
+  $('acctBtn').textContent = ok ? 'Logout' : 'Login dengan GitHub';
+  $('acctBtn').className = ok ? '' : 'btn primary';
+  $('acctBtn').onclick = ok ? logout : () => login();
+  $('howto').innerHTML = 'Cara main: klik atau seret bidak ke petak yang ditandai. Setelah login, langkahmu langsung dikirim sebagai Issue atas namamu. Bot memeriksa dalam ±30 detik dan papan ter-update sendiri.';
 }
 const hidePending = () => $('pending').classList.add('hidden');
 
@@ -369,7 +491,9 @@ const etags = {};
 async function getJson(url, accept) {
   const headers = { Accept: accept || 'application/vnd.github+json' };
   if (etags[url]) headers['If-None-Match'] = etags[url].tag;
+  if (loggedIn()) headers.Authorization = `Bearer ${auth.token}`;
   const r = await fetch(url, { cache: 'no-store', headers });
+  if (r.status === 401 && headers.Authorization) { logout(); return getJson(url, accept); }
   if (r.status === 304) return etags[url].body; // tidak berubah; 304 tidak memotong kuota API
   if (!r.ok) throw new Error(`GitHub API ${r.status}`);
   const body = await r.json();
@@ -377,8 +501,9 @@ async function getJson(url, accept) {
   return body;
 }
 
+// Dengan login: API (kuota token 5000/jam). Tanpa login: salinan di Pages, tanpa kuota API (bisa tertinggal ±1 menit).
 async function fetchState() {
-  if (!LOCAL) {
+  if (loggedIn()) {
     try { return await getJson(`${API}/contents/chess/game.json?ref=main`, 'application/vnd.github.raw+json'); }
     catch (err) { console.warn(err.message, '→ pakai salinan Pages'); }
   }
@@ -389,6 +514,7 @@ async function fetchState() {
 
 // Terima state baru dari bot; animasikan langkah lawan kalau ada.
 function applyState(next) {
+  if (state && next.history.length < state.history.length && Date.now() < holdUntil) return; // salinan Pages belum ter-update
   const changed = !state || next.fen !== state.fen || next.history.length !== state.history.length;
   if (!changed) return;
   const first = !state;
@@ -409,8 +535,15 @@ function applyState(next) {
 
 async function checkPending() {
   if (!pending || LOCAL) return;
-  const issues = await getJson(`${API}/issues?state=closed&sort=created&direction=desc&per_page=15`);
-  const issue = findClosedIssue(issues, pending.title, pending.since);
+  if (pending.sending || pendingKind === 'login') return; // belum dikirim
+  let issue;
+  if (pending.number) {
+    const i = await getJson(`${API}/issues/${pending.number}`);
+    issue = i.state === 'closed' ? i : null;
+  } else {
+    const issues = await getJson(`${API}/issues?state=closed&sort=created&direction=desc&per_page=15`);
+    issue = findClosedIssue(issues, pending.title, pending.since);
+  }
   if (!issue) return;
   // Komentar bisa ditulis siapa saja: hanya balasan bot yang dipakai, dan selalu sebagai teks.
   const comments = await getJson(issue.comments_url);
@@ -420,7 +553,11 @@ async function checkPending() {
   pending = null;
   const ok = accepted(reply);
   if (ok) {
-    state = await fetchState();
+    const fresh = await fetchState();
+    const by = issue.user?.login || '?';
+    state = fresh.history.length > state.history.length ? fresh
+      : { fen: shownFen, lastMover: by, history: [...state.history, { san: p.san, by, color: new Chess(state.fen).turn(), from: p.from, to: p.to }] };
+    holdUntil = Date.now() + 3 * 60_000;
     if (state.fen !== shownFen) showPosition(state.fen, true);
     toast(`✓ ${p.san} diterima bot`);
   } else {
@@ -444,13 +581,13 @@ async function poll(soon) {
   try {
     applyState(await fetchState());
     await checkPending();
-    if (pending && Date.now() - pending.since > 5 * 60_000) {
+    if (pending && !pending.number && pendingKind === 'wait' && Date.now() - pending.since > 5 * 60_000) {
       $('pText').innerHTML = 'Belum ada jawaban bot. Sudah klik <b>Create</b> di tab GitHub? Kalau belum, buka lagi halamannya.';
     }
   } catch (err) {
     $('sub').textContent = `Gagal mengambil data (${err.message}). Mencoba lagi…`;
   }
-  timer = setTimeout(poll, pending ? 5000 : 20000);
+  timer = setTimeout(poll, pending ? (loggedIn() ? 5000 : 10000) : 20000);
 }
 document.addEventListener('visibilitychange', () => { if (!document.hidden) poll(true); });
 
@@ -480,7 +617,12 @@ function toast(text) {
   toastTimer = setTimeout(() => t.classList.remove('show'), 3500);
 }
 
-poll(true);
+renderAcct();
+finishLogin().then(async () => {
+  renderAcct();
+  await poll(true);
+  resumeMove();
+});
 </script>
 </body>
 </html>
