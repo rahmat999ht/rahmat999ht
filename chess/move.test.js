@@ -45,10 +45,11 @@ test('langkah biasa dengan huruf promosi tetap sah', () => {
   assert.ok(play(newState(), 'chess|move|e2e4q', 'a', 'o').ok);
 });
 
-test('render menulis papan dan link langkah, replaceSection hanya mengganti bagian catur', () => {
-  const md = render(newState(), 'u/u');
-  assert.match(md, /<img src="chess\/board.svg\?v=/);
-  assert.match(md, /chess%7Cmove%7Ce2e4/);
+test('render menulis papan yang menaut ke papan interaktif, replaceSection hanya mengganti bagian catur', () => {
+  const md = render(newState(), 'User/repo');
+  assert.match(md, /<a href="https:\/\/user\.github\.io\/repo\/chess\/"><img src="chess\/board.svg\?v=/);
+  assert.match(md, /Main di papan interaktif/);
+  assert.doesNotMatch(md, /chess%7Cmove/); // daftar pilihan langkah sudah dihapus
   const readme = `atas\n<!--START_SECTION:chess-->\nISI_LAMA\n<!--END_SECTION:chess-->\nbawah`;
   const out = replaceSection(readme, md);
   assert.ok(out.startsWith('atas\n') && out.endsWith('\nbawah') && !out.includes("ISI_LAMA"));

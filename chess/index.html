@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Catur Komunitas · Yayat</title>
+<link rel="icon" href="pieces/wN.svg" />
+<style>
+  :root {
+    --bg: #0d1117; --panel: #161b22; --line: #30363d; --text: #e6edf3; --muted: #8b949e;
+    --accent: #1d9e75; --accent-2: #3fbf8f; --light: #f0d9b5; --dark: #b58863; --frame: #7a5a3c;
+    --bad: #f85149;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.5 "Segoe UI", Ubuntu, Helvetica, Arial, sans-serif; }
+  a { color: var(--accent-2); }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 20px 16px 40px; }
+  header { display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; margin-bottom: 18px; }
+  header h1 { margin: 0; font-size: 24px; }
+  header p { margin: 0; color: var(--muted); }
+  header .back { margin-left: auto; font-size: 14px; }
+  .game { display: flex; gap: 24px; align-items: flex-start; }
+  @media (max-width: 860px) { .game { flex-direction: column; align-items: center; } .panel { width: min(94vw, 600px); } }
+
+  /* Papan */
+  .frame { padding: 10px; background: var(--frame); border-radius: 10px; box-shadow: 0 18px 40px rgba(0,0,0,.45); }
+  .board { position: relative; width: min(88vw, 600px); aspect-ratio: 1; touch-action: none; user-select: none; border-radius: 3px; overflow: hidden; }
+  .squares { position: absolute; inset: 0; display: grid; grid-template: repeat(8, 1fr) / repeat(8, 1fr); }
+  .sq { position: relative; }
+  .sq.l { background: var(--light); } .sq.d { background: var(--dark); }
+  .sq.last::after { content: ""; position: absolute; inset: 0; background: rgba(155, 199, 0, .41); }
+  .sq.sel::after { content: ""; position: absolute; inset: 0; background: rgba(20, 85, 30, .5); }
+  .sq.check { background-image: radial-gradient(circle, rgba(255, 0, 0, 1) 0%, rgba(231, 0, 0, 1) 25%, rgba(169, 0, 0, 0) 89%); }
+  .sq.hint::before { content: ""; position: absolute; inset: 37%; border-radius: 50%; background: rgba(20, 85, 30, .5); z-index: 1; }
+  .sq.hint.cap::before { inset: 0; border-radius: 0; background: radial-gradient(transparent 0 79%, rgba(20, 85, 30, .45) 80%); }
+  .sq.hover { box-shadow: inset 0 0 0 4px rgba(255, 255, 255, .55); }
+  .coord { position: absolute; font-size: clamp(9px, 1.6vw, 12px); font-weight: 700; pointer-events: none; }
+  .coord.f { right: 4%; bottom: 2%; } .coord.r { left: 4%; top: 2%; }
+  .sq.l .coord { color: var(--dark); } .sq.d .coord { color: var(--light); }
+  .pieces { position: absolute; inset: 0; pointer-events: none; }
+  .piece { position: absolute; left: 0; top: 0; width: 12.5%; height: 12.5%; transition: transform .24s cubic-bezier(.2, .8, .2, 1); will-change: transform; }
+  .piece.drag { transition: none; z-index: 10; filter: drop-shadow(0 10px 8px rgba(0,0,0,.45)); scale: 1.12; }
+  .piece.gone { animation: gone .26s ease forwards; }
+  .piece.appear { animation: appear .3s ease; }
+  @keyframes gone { to { opacity: 0; scale: .6; } }
+  @keyframes appear { from { opacity: 0; scale: 1.4; } }
+  .board.busy { cursor: progress; }
+
+  /* Panel */
+  .panel { flex: 1; min-width: 280px; display: flex; flex-direction: column; gap: 14px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+  .status { font-size: 18px; font-weight: 600; display: flex; align-items: center; gap: 10px; }
+  .dot { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--line); flex: none; }
+  .dot.w { background: #fff; } .dot.b { background: #000; }
+  .sub { color: var(--muted); font-size: 13px; margin-top: 4px; }
+  .pending { border-color: var(--accent); }
+  .pending.bad { border-color: var(--bad); }
+  .pending h3 { margin: 0 0 6px; font-size: 15px; display: flex; gap: 8px; align-items: center; }
+  .pending p { margin: 4px 0; font-size: 14px; }
+  .spin { width: 14px; height: 14px; border: 2px solid var(--line); border-top-color: var(--accent-2); border-radius: 50%; animation: spin .8s linear infinite; }
+  @keyframes spin { to { rotate: 360deg; } }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  button, .btn { font: inherit; font-size: 14px; padding: 7px 12px; border-radius: 6px; border: 1px solid var(--line); background: #21262d; color: var(--text); cursor: pointer; text-decoration: none; }
+  button:hover, .btn:hover { border-color: var(--muted); }
+  .primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .moves { max-height: 260px; overflow: auto; margin: 0; padding: 0; list-style: none; font-variant-numeric: tabular-nums; }
+  .moves li { display: grid; grid-template-columns: 36px 1fr 1fr; padding: 2px 6px; border-radius: 4px; }
+  .moves li:nth-child(odd) { background: rgba(255,255,255,.03); }
+  .moves .n { color: var(--muted); }
+  .moves .cur { color: var(--accent-2); font-weight: 700; }
+  h2 { font-size: 14px; margin: 0 0 8px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+  .note { color: var(--muted); font-size: 13px; margin: 0; }
+  .hidden { display: none !important; }
+
+  /* Promosi & toast */
+  .promo { position: fixed; inset: 0; background: rgba(0,0,0,.55); display: grid; place-items: center; z-index: 50; }
+  .promo div { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px; display: flex; gap: 8px; }
+  .promo button { width: 72px; height: 72px; padding: 6px; background: var(--light); }
+  .promo img { width: 100%; height: 100%; }
+  .toast { position: fixed; left: 50%; bottom: 24px; translate: -50% 0; background: var(--panel); border: 1px solid var(--accent); padding: 10px 16px; border-radius: 8px; box-shadow: 0 8px 24px rgba(0,0,0,.4); opacity: 0; transition: opacity .25s, translate .25s; pointer-events: none; }
+  .toast.show { opacity: 1; translate: -50% -6px; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <h1>♟️ Catur Komunitas</h1>
+    <p>Siapa pun dengan akun GitHub boleh jalan, bergantian.</p>
+    <a class="back" id="back" href="https://github.com/rahmat999ht">← Kembali ke profil</a>
+  </header>
+  <div class="game">
+    <div class="frame">
+      <div class="board" id="board" aria-label="Papan catur">
+        <div class="squares" id="squares"></div>
+        <div class="pieces" id="pieces"></div>
+      </div>
+    </div>
+    <aside class="panel">
+      <div class="card">
+        <div class="status"><span class="dot" id="dot"></span><span id="status">Memuat papan…</span></div>
+        <div class="sub" id="sub"></div>
+        <div class="row hidden" id="newGameRow"><a class="btn primary" id="newGame" target="_blank" rel="noopener">Mulai game baru</a></div>
+      </div>
+      <div class="card pending hidden" id="pending">
+        <h3 id="pTitle"></h3>
+        <p id="pText"></p>
+        <div class="row">
+          <a class="btn primary" id="pOpen" target="_blank" rel="noopener">Buka halaman Issue</a>
+          <button id="pCancel">Batalkan</button>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Riwayat langkah</h2>
+        <ol class="moves" id="moves"></ol>
+      </div>
+      <div class="card">
+        <div class="row" style="margin-top:0">
+          <button id="flip">⇅ Putar papan</button>
+          <button id="sound">🔊 Suara: nyala</button>
+        </div>
+        <p class="note" style="margin-top:10px">Cara main: klik atau seret bidak ke petak yang ditandai. Tab GitHub akan terbuka dengan langkahmu sudah terisi; klik <b>Create</b>, lalu kembali ke sini. Bot memeriksa langkah dalam ±30 detik dan papan ter-update sendiri.</p>
+        <p class="note" style="margin-top:6px">Aturan: pemain yang sama tidak boleh jalan dua kali berturut-turut. Promosi pion bisa dipilih.</p>
+      </div>
+    </aside>
+  </div>
+</main>
+<div class="promo hidden" id="promo"><div id="promoBox"></div></div>
+<div class="toast" id="toast"></div>
+
+<script type="module">
+import { Chess } from './vendor/chess.mjs';
+import { side, moveTitle, issueUrl, pieceMap, diffPositions, findClosedIssue, plainText, accepted, movePairs } from './logic.mjs';
+
+const params = new URLSearchParams(location.search);
+const LOCAL = params.has('local'); // uji lokal: baca ./game.json, tidak membuka GitHub
+const REPO = location.hostname.endsWith('.github.io')
+  ? `${location.hostname.split('.')[0]}/${location.pathname.split('/')[1]}`
+  : 'rahmat999ht/rahmat999ht';
+const API = `https://api.github.com/repos/${REPO}`;
+const $ = (id) => document.getElementById(id);
+const boardEl = $('board'), squaresEl = $('squares'), piecesEl = $('pieces');
+$('back').href = `https://github.com/${REPO.split('/')[0]}`;
+
+let state = null;          // isi game.json yang sudah dikonfirmasi bot
+let shownFen = null;       // posisi yang sedang tampil (bisa berisi langkah yang belum dikonfirmasi)
+let shownMap = {};
+let pieceEls = {};
+let flipped = false;
+let selected = null;
+let drag = null;
+let pending = null;        // { title, url, since, from, to }
+let soundOn = true;
+let audio = null;
+
+// ---------- Geometri papan ----------
+const FILES = 'abcdefgh';
+const colRow = (sq) => {
+  const f = FILES.indexOf(sq[0]), r = +sq[1];
+  return flipped ? [7 - f, r - 1] : [f, 8 - r];
+};
+const sqAt = (clientX, clientY) => {
+  const b = boardEl.getBoundingClientRect();
+  const c = Math.floor(((clientX - b.left) / b.width) * 8), r = Math.floor(((clientY - b.top) / b.height) * 8);
+  if (c < 0 || c > 7 || r < 0 || r > 7) return null;
+  return flipped ? FILES[7 - c] + (r + 1) : FILES[c] + (8 - r);
+};
+const place = (el, sq) => { const [c, r] = colRow(sq); el.style.transform = `translate(${c * 100}%, ${r * 100}%)`; };
+
+function buildSquares() {
+  squaresEl.innerHTML = '';
+  for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) {
+    const sq = flipped ? FILES[7 - c] + (r + 1) : FILES[c] + (8 - r);
+    const d = document.createElement('div');
+    d.className = `sq ${(FILES.indexOf(sq[0]) + +sq[1]) % 2 ? 'l' : 'd'}`;
+    d.dataset.sq = sq;
+    if (r === 7) d.insertAdjacentHTML('beforeend', `<span class="coord f">${sq[0]}</span>`);
+    if (c === 0) d.insertAdjacentHTML('beforeend', `<span class="coord r">${sq[1]}</span>`);
+    squaresEl.append(d);
+  }
+}
+const sqEl = (sq) => squaresEl.querySelector(`[data-sq="${sq}"]`);
+
+function makePiece(code, sq) {
+  const img = document.createElement('img');
+  img.className = 'piece';
+  img.src = `pieces/${code}.svg`;
+  img.alt = '';
+  img.draggable = false;
+  place(img, sq);
+  piecesEl.append(img);
+  return img;
+}
+
+// Tampilkan posisi; kalau animate, bidak meluncur dari posisi lama.
+function showPosition(fen, animate) {
+  const map = pieceMap(new Chess(fen).board());
+  if (!animate) {
+    piecesEl.innerHTML = '';
+    pieceEls = {};
+    for (const [sq, code] of Object.entries(map)) pieceEls[sq] = makePiece(code, sq);
+  } else {
+    const { moved, appeared, vanished } = diffPositions(shownMap, map);
+    const els = { ...pieceEls };
+    for (const v of vanished) { const el = els[v.sq]; delete els[v.sq]; if (el) { el.classList.add('gone'); setTimeout(() => el.remove(), 300); } }
+    const next = {};
+    for (const m of moved) { next[m.to] = els[m.from]; delete els[m.from]; }
+    Object.assign(next, els);
+    for (const a of appeared) { next[a.sq] = makePiece(a.piece, a.sq); next[a.sq].classList.add('appear'); }
+    for (const [sq, el] of Object.entries(next)) if (el) place(el, sq);
+    pieceEls = next;
+  }
+  shownFen = fen;
+  shownMap = map;
+  decorate();
+}
+
+// Sorotan: langkah terakhir, skak, pilihan & langkah legal.
+function decorate() {
+  const game = new Chess(shownFen);
+  const last = pending || state?.history.at(-1);
+  const hints = selected ? game.moves({ square: selected, verbose: true }) : [];
+  for (const d of squaresEl.children) {
+    const sq = d.dataset.sq;
+    const p = game.get(sq);
+    d.classList.toggle('last', !!last && (sq === last.from || sq === last.to));
+    d.classList.toggle('sel', sq === selected);
+    d.classList.toggle('check', game.inCheck() && p?.type === 'k' && p.color === game.turn());
+    const h = hints.find((m) => m.to === sq);
+    d.classList.toggle('hint', !!h);
+    d.classList.toggle('cap', !!h && !!(h.captured));
+  }
+}
+
+// ---------- Interaksi ----------
+const canPlay = () => state && !pending && !new Chess(shownFen).isGameOver();
+const ownPiece = (sq) => { const g = new Chess(shownFen); const p = g.get(sq); return p && p.color === g.turn(); };
+const isTarget = (from, to) => new Chess(shownFen).moves({ square: from, verbose: true }).some((m) => m.to === to);
+
+boardEl.addEventListener('pointerdown', (e) => {
+  initAudio();
+  if (!canPlay()) return;
+  const sq = sqAt(e.clientX, e.clientY);
+  if (!sq) return;
+  if (selected && sq !== selected && isTarget(selected, sq)) return tryMove(selected, sq);
+  if (!ownPiece(sq)) { selected = null; return decorate(); }
+  const wasSelected = selected === sq;
+  selected = sq;
+  decorate();
+  drag = { sq, el: pieceEls[sq], x: e.clientX, y: e.clientY, moved: false, wasSelected, over: null };
+  boardEl.setPointerCapture(e.pointerId);
+});
+
+boardEl.addEventListener('pointermove', (e) => {
+  if (!drag) return;
+  if (!drag.moved && Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 5) return;
+  drag.moved = true;
+  const b = boardEl.getBoundingClientRect(), size = b.width / 8;
+  drag.el.classList.add('drag');
+  drag.el.style.transform = `translate(${e.clientX - b.left - size / 2}px, ${e.clientY - b.top - size / 2}px)`;
+  const over = sqAt(e.clientX, e.clientY);
+  if (over !== drag.over) { drag.over && sqEl(drag.over)?.classList.remove('hover'); over && isTarget(drag.sq, over) && sqEl(over).classList.add('hover'); drag.over = over; }
+});
+
+boardEl.addEventListener('pointerup', (e) => {
+  if (!drag) return;
+  const d = drag; drag = null;
+  d.over && sqEl(d.over)?.classList.remove('hover');
+  d.el.classList.remove('drag');
+  const to = sqAt(e.clientX, e.clientY);
+  if (d.moved) {
+    if (to && to !== d.sq && isTarget(d.sq, to)) { d.el.style.transition = 'none'; place(d.el, to); d.el.offsetWidth; d.el.style.transition = ''; return tryMove(d.sq, to); }
+    place(d.el, d.sq);
+  } else if (d.wasSelected) { selected = null; decorate(); }
+});
+boardEl.addEventListener('pointercancel', () => { if (drag) { place(drag.el, drag.sq); drag.el.classList.remove('drag'); drag = null; } });
+
+function tryMove(from, to) {
+  const options = new Chess(shownFen).moves({ square: from, verbose: true }).filter((m) => m.to === to);
+  if (!options.length) return;
+  if (options.some((m) => m.promotion)) return askPromotion(new Chess(shownFen).turn(), (p) => commit(from, to, p));
+  commit(from, to);
+}
+
+function askPromotion(color, done) {
+  const box = $('promoBox');
+  box.innerHTML = '';
+  for (const t of ['q', 'r', 'b', 'n']) {
+    const b = document.createElement('button');
+    b.innerHTML = `<img src="pieces/${color}${t.toUpperCase()}.svg" alt="${t}" />`;
+    b.onclick = () => { $('promo').classList.add('hidden'); done(t); };
+    box.append(b);
+  }
+  $('promo').classList.remove('hidden');
+  $('promo').onclick = (e) => { if (e.target === $('promo')) { $('promo').classList.add('hidden'); showPosition(shownFen, false); } };
+}
+
+function commit(from, to, promotion) {
+  const game = new Chess(shownFen);
+  const mv = game.move({ from, to, promotion });
+  selected = null;
+  const title = moveTitle(from, to, promotion);
+  const url = issueUrl(REPO, title);
+  pending = { title, url, since: Date.now() - 60_000, from, to, san: mv.san };
+  showPosition(game.fen(), true);
+  sound(mv.captured ? 'capture' : 'move', game.inCheck());
+  const win = LOCAL ? null : window.open(url, '_blank', 'noopener');
+  showPending('wait', LOCAL ? 'Mode uji lokal: tab GitHub tidak dibuka.' : win === null
+    ? 'Browser memblokir tab baru. Klik "Buka halaman Issue", lalu klik Create.'
+    : 'Di tab GitHub yang terbuka, klik <b>Create</b>. Setelah itu kembali ke sini, papan akan dikonfirmasi otomatis.');
+  renderStatus();
+  poll(true);
+}
+
+$('pCancel').onclick = () => {
+  if (!pending) return hidePending();
+  pending = null;
+  hidePending();
+  showPosition(state.fen, true);
+  renderStatus();
+};
+
+function showPending(kind, html) {
+  const p = $('pending');
+  p.classList.remove('hidden');
+  p.classList.toggle('bad', kind === 'bad');
+  $('pTitle').innerHTML = kind === 'wait' ? `<span class="spin"></span> Menunggu konfirmasi: ${pending.san}` : kind === 'bad' ? '✗ Langkah ditolak' : '✓ Langkah diterima';
+  $('pText').innerHTML = html;
+  $('pOpen').classList.toggle('hidden', kind !== 'wait');
+  if (pending) $('pOpen').href = pending.url;
+  $('pCancel').textContent = kind === 'wait' ? 'Batalkan' : 'Tutup';
+}
+const hidePending = () => $('pending').classList.add('hidden');
+
+// ---------- Status & riwayat ----------
+function renderStatus() {
+  const game = new Chess(shownFen);
+  $('dot').className = `dot ${game.turn()}`;
+  let text;
+  if (game.isCheckmate()) text = `Skakmat! ${side(game.turn() === 'w' ? 'b' : 'w')} menang`;
+  else if (game.isDraw()) text = 'Remis. Game selesai';
+  else text = `Giliran ${side(game.turn())}${game.inCheck() ? ' — skak!' : ''}`;
+  $('status').textContent = text;
+  const last = state?.history.at(-1);
+  $('sub').textContent = last ? `Langkah terakhir: ${last.san} oleh @${last.by}` : 'Belum ada langkah. Putih jalan duluan.';
+  const over = game.isGameOver() && !pending;
+  $('newGameRow').classList.toggle('hidden', !over);
+  if (over) $('newGame').href = issueUrl(REPO, 'chess|new');
+
+  const ol = $('moves');
+  ol.innerHTML = '';
+  const hist = [...(state?.history || []), ...(pending ? [{ san: pending.san + ' …' }] : [])];
+  movePairs(hist).forEach(([n, w, b], i, all) => {
+    const li = document.createElement('li');
+    for (const [cls, t] of [['n', `${n}.`], ['', w || ''], ['', b || '']]) {
+      const s = document.createElement('span');
+      s.className = cls;
+      s.textContent = t;
+      li.append(s);
+    }
+    if (i === all.length - 1) li.children[b ? 2 : 1].classList.add('cur');
+    ol.append(li);
+  });
+  ol.scrollTop = ol.scrollHeight;
+  if (!hist.length) ol.innerHTML = '<li><span class="n"></span><span style="color:var(--muted);grid-column:span 2">Belum ada langkah</span></li>';
+}
+
+// ---------- Data dari GitHub ----------
+const etags = {};
+async function getJson(url, accept) {
+  const headers = { Accept: accept || 'application/vnd.github+json' };
+  if (etags[url]) headers['If-None-Match'] = etags[url].tag;
+  const r = await fetch(url, { cache: 'no-store', headers });
+  if (r.status === 304) return etags[url].body; // tidak berubah; 304 tidak memotong kuota API
+  if (!r.ok) throw new Error(`GitHub API ${r.status}`);
+  const body = await r.json();
+  etags[url] = { tag: r.headers.get('ETag'), body };
+  return body;
+}
+
+async function fetchState() {
+  if (!LOCAL) {
+    try { return await getJson(`${API}/contents/chess/game.json?ref=main`, 'application/vnd.github.raw+json'); }
+    catch (err) { console.warn(err.message, '→ pakai salinan Pages'); }
+  }
+  const r = await fetch(`game.json?t=${Date.now()}`, { cache: 'no-store' });
+  if (!r.ok) throw new Error('game.json tidak bisa dibaca');
+  return r.json();
+}
+
+// Terima state baru dari bot; animasikan langkah lawan kalau ada.
+function applyState(next) {
+  const changed = !state || next.fen !== state.fen || next.history.length !== state.history.length;
+  if (!changed) return;
+  const first = !state;
+  state = next;
+  if (first) {
+    flipped = new Chess(state.fen).turn() === 'b';
+    buildSquares();
+    showPosition(state.fen, false);
+  } else if (!pending) {
+    if (next.fen !== shownFen) {
+      showPosition(next.fen, true);
+      const last = next.history.at(-1);
+      if (last) { sound('move', new Chess(next.fen).inCheck()); toast(`${side(last.color)} jalan ${last.san} (oleh @${last.by})`); }
+    }
+  }
+  renderStatus();
+}
+
+async function checkPending() {
+  if (!pending || LOCAL) return;
+  const issues = await getJson(`${API}/issues?state=closed&sort=created&direction=desc&per_page=15`);
+  const issue = findClosedIssue(issues, pending.title, pending.since);
+  if (!issue) return;
+  // Komentar bisa ditulis siapa saja: hanya balasan bot yang dipakai, dan selalu sebagai teks.
+  const comments = await getJson(issue.comments_url);
+  const botReply = comments.filter((c) => c.user?.login === 'github-actions[bot]').at(-1);
+  const reply = plainText(botReply?.body || '');
+  const p = pending;
+  pending = null;
+  const ok = accepted(reply);
+  if (ok) {
+    state = await fetchState();
+    if (state.fen !== shownFen) showPosition(state.fen, true);
+    toast(`✓ ${p.san} diterima bot`);
+  } else {
+    showPosition(state.fen, true);
+  }
+  showPending(ok ? 'ok' : 'bad', '');
+  $('pText').textContent = (ok ? reply.split('\n')[0] : reply) || 'Langkah tidak diproses. Lihat balasan di Issue.';
+  const link = document.createElement('a');
+  link.href = issue.html_url;
+  link.target = '_blank';
+  link.rel = 'noopener';
+  link.textContent = ' Lihat Issue';
+  $('pText').append(link);
+  renderStatus();
+}
+
+let timer = null;
+async function poll(soon) {
+  clearTimeout(timer);
+  if (!soon && document.hidden) { timer = setTimeout(poll, 5000); return; }
+  try {
+    applyState(await fetchState());
+    await checkPending();
+    if (pending && Date.now() - pending.since > 5 * 60_000) {
+      $('pText').innerHTML = 'Belum ada jawaban bot. Sudah klik <b>Create</b> di tab GitHub? Kalau belum, buka lagi halamannya.';
+    }
+  } catch (err) {
+    $('sub').textContent = `Gagal mengambil data (${err.message}). Mencoba lagi…`;
+  }
+  timer = setTimeout(poll, pending ? 5000 : 20000);
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden) poll(true); });
+
+// ---------- Kontrol, suara, toast ----------
+$('flip').onclick = () => { flipped = !flipped; buildSquares(); showPosition(shownFen, false); };
+$('sound').onclick = () => { soundOn = !soundOn; $('sound').textContent = soundOn ? '🔊 Suara: nyala' : '🔈 Suara: mati'; };
+
+function initAudio() { if (!audio && window.AudioContext) audio = new AudioContext(); }
+function tone(freq, dur, type, vol, delay = 0) {
+  const t = audio.currentTime + delay, o = audio.createOscillator(), g = audio.createGain();
+  o.type = type; o.frequency.setValueAtTime(freq, t); o.frequency.exponentialRampToValueAtTime(freq * 0.6, t + dur);
+  g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+  o.connect(g).connect(audio.destination); o.start(t); o.stop(t + dur);
+}
+function sound(kind, check) {
+  if (!soundOn || !audio) return;
+  if (kind === 'capture') { tone(200, 0.12, 'square', 0.08); tone(140, 0.12, 'triangle', 0.12, 0.02); }
+  else tone(520, 0.06, 'triangle', 0.18);
+  if (check) { tone(880, 0.09, 'sine', 0.08, 0.12); tone(660, 0.12, 'sine', 0.08, 0.22); }
+}
+let toastTimer = null;
+function toast(text) {
+  const t = $('toast');
+  t.textContent = text;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 3500);
+}
+
+poll(true);
+</script>
+</body>
+</html>

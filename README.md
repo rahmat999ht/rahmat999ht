@@ -152,29 +152,15 @@
 
 ## ♟️ Let's play chess!
 
-Siapa pun bisa ikut main. Klik salah satu langkah di bawah, lalu klik **Create** di halaman Issue. Papan akan diperbarui otomatis dalam sekitar satu menit.
+Siapa pun bisa ikut main. Klik papan di bawah untuk membuka papan interaktif, jalankan bidakmu, lalu klik **Create** di tab GitHub yang terbuka. Bot memeriksa langkahmu dalam sekitar 30 detik.
 
 <!--START_SECTION:chess-->
 
 Giliran **Putih**.
 
-<img src="chess/board.svg?v=2-47" width="400" alt="Papan catur. Putih jalan." />
+<a href="https://rahmat999ht.github.io/rahmat999ht/chess/"><img src="chess/board.svg?v=2-47" width="400" alt="Papan catur. Putih jalan. Klik untuk main." /></a>
 
-**Pilih langkah** (klik, lalu klik **Create** di halaman Issue):
-
-- **e4** → [e5](https://github.com/rahmat999ht/rahmat999ht/issues/new?title=chess%7Cmove%7Ce4e5&body=Klik%20**Create**%20saja%2C%20tidak%20perlu%20menulis%20apa%20pun.)
-- **a2** → [a3](https://github.com/rahmat999ht/rahmat999ht/issues/new?title=chess%7Cmove%7Ca2a3&body=Klik%20**Create**%20saja%2C%20tidak%20perlu%20menulis%20apa%20pun.) · [a4](https://github.com/rahmat999ht/rahmat999ht/issues/new?title=chess%7Cmove%7Ca2a4&body=Klik%20**Create**%20saja%2C%20tidak%20perlu%20menulis%20apa%20pun.)
-- **b2** → [b3](https://github.com/rahmat999ht/rahmat999ht/issues/new?title=chess%7Cmove%7Cb2b3&body=Klik%20**Create**%20saja%2C%20tidak%20perlu%20menulis%20apa%20pun.) · [b4](https://github.com/rahmat999ht/rahmat999ht/issues/new?title=chess%7Cmove%7Cb2b4&body=Klik%20**Create**%20saja%2C%20tidak%20perlu%20menulis%20apa%20pun.)
-- **c2** → [c3](https://github.com/rahmat999ht/rahmat999ht/issues/new?title=chess%7Cmove%7Cc2c3&body=Klik%20**Create**%20saja%2C%20tidak%20perlu%20menulis%20apa%20pun.) · [c4](https://github.com/rahmat999ht/rahmat999ht/issues/new?title=chess%7Cmove%7Cc2c4&body=Klik%20**Create**%20saja%2C%20tidak%20perlu%20menulis%20apa%20pun.)
-- **d2** → [d3](https://github.com/rahmat999ht/rahmat999ht/issues/new?title=chess%7Cmove%7Cd2d3&body=Klik%20**Create**%20saja%2C%20tidak%20perlu%20menulis%20apa%20pun.) · [d4](https://github.com/rahmat999ht/rahmat999ht/issues/new?title=chess%7Cmove%7Cd2d4&body=Klik%20**Create**%20saja%2C%20tidak%20perlu%20menulis%20apa%20pun.)
-- **f2** → [f3](https://github.com/rahmat999ht/rahmat999ht/issues/new?title=chess%7Cmove%7Cf2f3&body=Klik%20**Create**%20saja%2C%20tidak%20perlu%20menulis%20apa%20pun.) · [f4](https://github.com/rahmat999ht/rahmat999ht/issues/new?title=chess%7Cmove%7Cf2f4&body=Klik%20**Create**%20saja%2C%20tidak%20perlu%20menulis%20apa%20pun.)
-- **g2** → [g3](https://github.com/rahmat999ht/rahmat999ht/issues/new?title=chess%7Cmove%7Cg2g3&body=Klik%20**Create**%20saja%2C%20tidak%20perlu%20menulis%20apa%20pun.) · [g4](https://github.com/rahmat999ht/rahmat999ht/issues/new?title=chess%7Cmove%7Cg2g4&body=Klik%20**Create**%20saja%2C%20tidak%20perlu%20menulis%20apa%20pun.)
-- **h2** → [h3](https://github.com/rahmat999ht/rahmat999ht/issues/new?title=chess%7Cmove%7Ch2h3&body=Klik%20**Create**%20saja%2C%20tidak%20perlu%20menulis%20apa%20pun.) · [h4](https://github.com/rahmat999ht/rahmat999ht/issues/new?title=chess%7Cmove%7Ch2h4&body=Klik%20**Create**%20saja%2C%20tidak%20perlu%20menulis%20apa%20pun.)
-- **b1** → [a3](https://github.com/rahmat999ht/rahmat999ht/issues/new?title=chess%7Cmove%7Cb1a3&body=Klik%20**Create**%20saja%2C%20tidak%20perlu%20menulis%20apa%20pun.) · [c3](https://github.com/rahmat999ht/rahmat999ht/issues/new?title=chess%7Cmove%7Cb1c3&body=Klik%20**Create**%20saja%2C%20tidak%20perlu%20menulis%20apa%20pun.)
-- **d1** → [e2](https://github.com/rahmat999ht/rahmat999ht/issues/new?title=chess%7Cmove%7Cd1e2&body=Klik%20**Create**%20saja%2C%20tidak%20perlu%20menulis%20apa%20pun.) · [f3](https://github.com/rahmat999ht/rahmat999ht/issues/new?title=chess%7Cmove%7Cd1f3&body=Klik%20**Create**%20saja%2C%20tidak%20perlu%20menulis%20apa%20pun.) · [g4](https://github.com/rahmat999ht/rahmat999ht/issues/new?title=chess%7Cmove%7Cd1g4&body=Klik%20**Create**%20saja%2C%20tidak%20perlu%20menulis%20apa%20pun.) · [h5](https://github.com/rahmat999ht/rahmat999ht/issues/new?title=chess%7Cmove%7Cd1h5&body=Klik%20**Create**%20saja%2C%20tidak%20perlu%20menulis%20apa%20pun.)
-- **e1** → [e2](https://github.com/rahmat999ht/rahmat999ht/issues/new?title=chess%7Cmove%7Ce1e2&body=Klik%20**Create**%20saja%2C%20tidak%20perlu%20menulis%20apa%20pun.)
-- **f1** → [e2](https://github.com/rahmat999ht/rahmat999ht/issues/new?title=chess%7Cmove%7Cf1e2&body=Klik%20**Create**%20saja%2C%20tidak%20perlu%20menulis%20apa%20pun.) · [d3](https://github.com/rahmat999ht/rahmat999ht/issues/new?title=chess%7Cmove%7Cf1d3&body=Klik%20**Create**%20saja%2C%20tidak%20perlu%20menulis%20apa%20pun.) · [c4](https://github.com/rahmat999ht/rahmat999ht/issues/new?title=chess%7Cmove%7Cf1c4&body=Klik%20**Create**%20saja%2C%20tidak%20perlu%20menulis%20apa%20pun.) · [b5](https://github.com/rahmat999ht/rahmat999ht/issues/new?title=chess%7Cmove%7Cf1b5&body=Klik%20**Create**%20saja%2C%20tidak%20perlu%20menulis%20apa%20pun.) · [a6](https://github.com/rahmat999ht/rahmat999ht/issues/new?title=chess%7Cmove%7Cf1a6&body=Klik%20**Create**%20saja%2C%20tidak%20perlu%20menulis%20apa%20pun.)
-- **g1** → [e2](https://github.com/rahmat999ht/rahmat999ht/issues/new?title=chess%7Cmove%7Cg1e2&body=Klik%20**Create**%20saja%2C%20tidak%20perlu%20menulis%20apa%20pun.) · [f3](https://github.com/rahmat999ht/rahmat999ht/issues/new?title=chess%7Cmove%7Cg1f3&body=Klik%20**Create**%20saja%2C%20tidak%20perlu%20menulis%20apa%20pun.) · [h3](https://github.com/rahmat999ht/rahmat999ht/issues/new?title=chess%7Cmove%7Cg1h3&body=Klik%20**Create**%20saja%2C%20tidak%20perlu%20menulis%20apa%20pun.)
+**[▶ Main di papan interaktif](https://rahmat999ht.github.io/rahmat999ht/chess/)**
 
 **Langkah terakhir:**
 

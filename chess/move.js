@@ -19,6 +19,12 @@ const START = '<!--START_SECTION:chess-->';
 const END = '<!--END_SECTION:chess-->';
 const side = (c) => (c === 'w' ? 'Putih' : 'Hitam');
 
+// Halaman papan interaktif (chess/index.html) di GitHub Pages repo ini.
+const playUrl = (repo) => {
+  const [owner, name] = repo.split('/');
+  return `https://${owner.toLowerCase()}.github.io/${name}/chess/`;
+};
+
 const newState = () => ({ fen: new Chess().fen(), lastMover: null, history: [] });
 
 function status(game) {
@@ -69,22 +75,12 @@ function render(state, repo) {
     '',
     status(game),
     '',
-    `<img src="chess/board.svg?v=${v}" width="400" alt="Papan catur. ${side(game.turn())} jalan." />`,
+    `<a href="${playUrl(repo)}"><img src="chess/board.svg?v=${v}" width="400" alt="Papan catur. ${side(game.turn())} jalan. Klik untuk main." /></a>`,
+    '',
+    `**[▶ Main di papan interaktif](${playUrl(repo)})**`,
     '',
   ];
-
-  if (game.isGameOver()) {
-    out.push(`[Mulai game baru](${issue('chess|new')})`, '');
-  } else {
-    const byFrom = {};
-    for (const mv of game.moves({ verbose: true })) {
-      if (mv.promotion && mv.promotion !== 'q') continue; // promosi selalu jadi ratu
-      (byFrom[mv.from] ||= []).push(`[${mv.to}](${issue(`chess|move|${mv.from}${mv.to}`)})`);
-    }
-    out.push('**Pilih langkah** (klik, lalu klik **Create** di halaman Issue):', '');
-    for (const [from, links] of Object.entries(byFrom)) out.push(`- **${from}** → ${links.join(' · ')}`);
-    out.push('');
-  }
+  if (game.isGameOver()) out.push(`[Mulai game baru](${issue('chess|new')})`, '');
 
   const recent = state.history.slice(-5).reverse();
   if (recent.length) {
@@ -136,7 +132,7 @@ function replaceSection(readme, section) {
   return readme.slice(0, a) + section + readme.slice(b + END.length);
 }
 
-module.exports = { play, render, boardSvg, replaceSection, newState };
+module.exports = { play, render, boardSvg, replaceSection, newState, playUrl };
 
 if (require.main === module) {
   const gameFile = path.join(__dirname, 'game.json');
